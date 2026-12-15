@@ -9,7 +9,6 @@ from starlette.config import environ
 from unittest.mock import AsyncMock, MagicMock, patch
 from fastapi.testclient import TestClient
 
-
 # Set AUDIT_SERVICE_CONFIG_PATH *before* loading the configuration
 CURRENT_DIR = os.path.dirname(os.path.realpath(__file__))
 environ["AUDIT_SERVICE_CONFIG_PATH"] = os.path.join(
@@ -127,7 +126,7 @@ def mock_arborist_requests(request):
 
         mocked_method = AsyncMock(side_effect=make_mock_response)
         patch_method = patch(
-            "gen3authz.client.arborist.async_client.httpx.AsyncClient.request",
+            "gen3authz.client.arborist.async_client.httpx2.AsyncClient.request",
             mocked_method,
         )
 
