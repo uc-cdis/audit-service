@@ -1,5 +1,5 @@
 import asyncio
-import httpx
+import httpx2
 import os
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
@@ -54,7 +54,7 @@ def app_init() -> FastAPI:
         # root_path=config["DOCS_URL_PREFIX"],
     )
     app.add_middleware(ClientDisconnectMiddleware)
-    app.async_client = httpx.AsyncClient()
+    app.async_client = httpx2.AsyncClient()
 
     # Following will update logger level, propagate, and handlers
     get_logger("audit-service", log_level="debug" if debug == True else "info")
